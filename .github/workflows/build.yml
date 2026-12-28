@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # GitHub doesn't pass secrets to pull requests from forks.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Inject secrets
+        env:
+          apiKey: ${{ secrets.API_KEY }}
+        run: ./scripts/secrets/update-confidential-yml.sh
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project SecretsDemo.xcodeproj \
+            -scheme SecretsDemo \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Check the binary
+        env:
+          apiKey: ${{ secrets.API_KEY }}
+        run: ./scripts/secrets/check-binary.sh build/Build/Products/Release-iphoneos/SecretsDemo.app
+
+      - name: Remove plain-text secrets
+        if: always()
+        run: rm -rf confidential.yml build

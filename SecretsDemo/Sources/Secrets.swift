@@ -10,5 +10,6 @@ import Foundation
 
 /// The API key shown on screen.
 enum Secrets {
-    static let apiKey = "sk_51HxKey0123456789abcdefABCDEF"
+    /// Computed, so the key is de-obfuscated on access and not kept in a static constant.
+    static var apiKey: String { AppSecrets.$apiKey }
 }

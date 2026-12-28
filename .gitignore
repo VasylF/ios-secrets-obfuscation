@@ -60,3 +60,7 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Plain-text secrets, rendered at build time
+confidential.yml*
+scripts/secrets/*.log

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Keeps secret values out of Git. Enable once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+readonly template="confidential.template.yml"
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+if grep -qxF "confidential.yml" <<<"$staged"; then
+  echo "error: confidential.yml holds plain-text secrets and must not be committed." >&2
+  exit 1
+fi
+
+if grep -qxF "$template" <<<"$staged"; then
+  sed -E 's/^( *value:).*/\1/' "$template" >"$template.tmp"
+  cat "$template.tmp" >"$template"
+  rm "$template.tmp"
+  git add "$template"
+fi

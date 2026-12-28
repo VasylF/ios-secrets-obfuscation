@@ -1,0 +1,6 @@
+# Secret names only. Never put a real value in this file.
+defaultNamespace: create AppSecrets
+algorithm: random
+secrets:
+  - name: apiKey
+    value:

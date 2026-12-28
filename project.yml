@@ -16,6 +16,13 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
+packages:
+  swift-confidential:
+    url: https://github.com/securevale/swift-confidential.git
+    minorVersion: 0.5.2
+  swift-confidential-plugin:
+    url: https://github.com/securevale/swift-confidential-plugin.git
+    minorVersion: 0.5.2
 targets:
   SecretsDemo:
     type: application
@@ -30,3 +37,28 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: swift-confidential
+        product: ConfidentialKit
+    buildToolPlugins:
+      - plugin: Confidential
+        package: swift-confidential-plugin
+    preBuildScripts:
+      - name: Check confidential.yml
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ ! -f "$SRCROOT/confidential.yml" ]; then
+            cat "$SRCROOT/scripts/secrets/get-secrets.log" 2>/dev/null
+            echo "error: confidential.yml is missing, so there are no secrets to obfuscate."
+            exit 1
+          fi
+schemes:
+  SecretsDemo:
+    build:
+      targets:
+        SecretsDemo: all
+      preActions:
+        - name: Get secrets
+          settingsTarget: SecretsDemo
+          script: |
+            "$SRCROOT/scripts/secrets/get-secrets.sh"

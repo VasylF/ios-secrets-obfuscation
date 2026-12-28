@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		65659F2A2FDCE5F0E6040CF0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CB7915A4EE03BBAD5093D0 /* ContentView.swift */; };
+		95EF2A51D0890B5328E3D31E /* ConfidentialKit in Frameworks */ = {isa = PBXBuildFile; productRef = D7D72424E55774BC71D27C0E /* ConfidentialKit */; };
 		CAC7560A7E0B9D23EE8188B0 /* SecretsDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FC236C8F5DD3346FA6EAC89 /* SecretsDemoApp.swift */; };
 		CBCB6D595698573F2C527021 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52AA7FFB6AF7929C6680533 /* Secrets.swift */; };
 /* End PBXBuildFile section */
@@ -18,6 +19,17 @@
 		83F36C64D4D4FAF3418EAF99 /* SecretsDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SecretsDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C52AA7FFB6AF7929C6680533 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C9172F0947BE58BFDED70B89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95EF2A51D0890B5328E3D31E /* ConfidentialKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		B9FA2E55AC47AC5A7E7F4ADA /* Products */ = {
@@ -54,13 +66,19 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C2F3019CC6C0EA35BF96E477 /* Build configuration list for PBXNativeTarget "SecretsDemo" */;
 			buildPhases = (
+				FCC071AE744C2AE68367AAE6 /* Check confidential.yml */,
 				B338F5B93A537299D4C13496 /* Sources */,
+				C9172F0947BE58BFDED70B89 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1C0F1DE00000000000000D1 /* PBXTargetDependency */,
 			);
 			name = SecretsDemo;
+			packageProductDependencies = (
+				D7D72424E55774BC71D27C0E /* ConfidentialKit */,
+			);
 			productName = SecretsDemo;
 			productReference = 83F36C64D4D4FAF3418EAF99 /* SecretsDemo.app */;
 			productType = "com.apple.product-type.application";
@@ -87,6 +105,10 @@
 				en,
 			);
 			mainGroup = BACE34AF6FA9270EDB92714A;
+			packageReferences = (
+				F8DE8ADF0A66A78D88A30F91 /* XCRemoteSwiftPackageReference "swift-confidential" */,
+				CF6D7149218F5ADBFF848216 /* XCRemoteSwiftPackageReference "swift-confidential-plugin" */,
+			);
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -94,6 +116,28 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		FCC071AE744C2AE68367AAE6 /* Check confidential.yml */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Check confidential.yml";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ ! -f \"$SRCROOT/confidential.yml\" ]; then\n  cat \"$SRCROOT/scripts/secrets/get-secrets.log\" 2>/dev/null\n  echo \"error: confidential.yml is missing, so there are no secrets to obfuscate.\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		B338F5B93A537299D4C13496 /* Sources */ = {
@@ -107,6 +151,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1C0F1DE00000000000000D1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = A1C0F1DE00000000000000F1 /* Confidential */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		509A8DF6534543ADF52EADF3 /* Release */ = {
@@ -292,6 +343,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CF6D7149218F5ADBFF848216 /* XCRemoteSwiftPackageReference "swift-confidential-plugin" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/securevale/swift-confidential-plugin.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.5.2;
+			};
+		};
+		F8DE8ADF0A66A78D88A30F91 /* XCRemoteSwiftPackageReference "swift-confidential" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/securevale/swift-confidential.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.5.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D7D72424E55774BC71D27C0E /* ConfidentialKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F8DE8ADF0A66A78D88A30F91 /* XCRemoteSwiftPackageReference "swift-confidential" */;
+			productName = ConfidentialKit;
+		};
+		A1C0F1DE00000000000000F1 /* Confidential */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF6D7149218F5ADBFF848216 /* XCRemoteSwiftPackageReference "swift-confidential-plugin" */;
+			productName = "plugin:Confidential";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B99E2AF5B59FA8BFD22F663A /* Project object */;
 }
